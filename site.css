@@ -1,0 +1,37 @@
+:root {
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --text: #192135;
+  --secondary: #535f76;
+  --accent: #2856ac;
+  --border: #d2dbe9;
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100svh; color:var(--text); background:#f7f9fc; font:16px/1.8 var(--ui)}
+h1,h2,h3,p,figure {margin:0}
+a,button {color:inherit; background:none; border:0; padding:0; font:inherit; cursor:pointer; text-decoration:none}
+a:focus-visible,button:focus-visible {outline:2px dashed currentColor; outline-offset:5px}
+button:disabled {cursor:default}
+.site-header,.site-header nav,.site-header .brand {display:flex; align-items:center; justify-content:space-between}
+.site-header {height:clamp(70px,5.7vw,96px); background:white; border-bottom:1px solid #e3e8f1; padding-inline:max(6vw,calc((100vw - 1500px)/2)); position:relative; z-index:3}
+.site-header nav {gap:3.3vw; font-size:clamp(15px,1.05vw,21px); font-weight:500}
+.site-header nav a {padding:8px 0}
+.site-header nav a:hover {text-decoration:underline; text-underline-offset:.45em}
+.site-header a:hover {color:var(--accent)}
+.brand {font-size:clamp(19px,1.57vw,34px); line-height:normal; font-weight:700; gap:.6em; white-space:nowrap}
+.brand img {width:1.8em; display:block}
+@media (max-width:740px),(max-aspect-ratio:4/5){.site-header nav{gap:4.5vw}}
+@media (max-width:760px),(max-aspect-ratio:4/5){.site-header nav{font-size:14px;gap:4vw}}
+@media (max-width:740px){.site-header{padding-inline:5vw}.brand{font-size:16px}}
+@media (max-width:370px){.site-header nav{gap:3vw;font-size:13px}}
+/* 首页展开阅读和各页二维码共用原有弹层尺寸。 */
+dialog {width:min(92vw,570px); max-height:86svh; padding:32px; border:0; color:#192942; background:#f6f9ff; border-radius:18px; overscroll-behavior:contain}
+dialog::backdrop {background:#111d37aa}
+dialog[open] {margin:auto}
+body:has(dialog[open]) {overflow:hidden}
+dialog h3 {margin:0 0 20px; font-size:24px}
+#about .keep {white-space:nowrap}
+#about .bio h2 {white-space:nowrap}
+#about .copy {white-space:nowrap}
+@media (max-width:620px){dialog{padding:18px}}
+@media (max-width:370px){#about .account{gap:7px;flex-wrap:wrap}#about .social{gap:8px}#about .qr img{width:80px}#about .account em{margin-right:-3px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

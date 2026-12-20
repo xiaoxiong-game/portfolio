@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小熊饼干 · 网页解谜游戏</title>
+  <link rel="icon" href="room-art/mark.svg">
+  <link rel="stylesheet" href="site.css?v=single1">
+  <link rel="stylesheet" href="home.css?v=single1">
+  <link rel="stylesheet" href="theater.css?v=single1">
+  <link rel="stylesheet" href="author.css?v=single1">
+  <script defer src="library.js?v=nodate1219"></script>
+  <script defer src="site.js?v=single1"></script>
+  <script defer src="home.js?v=single1"></script>
+  <script defer src="theater.js?v=single1"></script>
+</head>
+<body class="home" id="top">
+  <div id="intro">
+    <header class="site-header"></header>
+    <section class="hero" aria-label="书桌">
+      <h1><img src="room-art/signature.webp" alt="小熊饼干" fetchpriority="high"></h1>
+      <div class="table"></div>
+      <div class="detective">
+        <button type="button" class="ask" aria-label="点小熊，问问它的饼干" aria-controls="line"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M81 12C28-7 4 35 16 57S90 77 93 39Q95 12 42 9"/></svg></button>
+        <button type="button" class="speech" aria-label="继续饼干对话"><span id="line" aria-live="polite">谁咬了我的饼干？</span><i aria-hidden="true"></i></button>
+      </div>
+      <div class="picks"></div>
+      <div class="browse"><a href="#games">浏览作品 ↓</a></div>
+    </section>
+  </div>
+  <main>
+    <section id="games" aria-labelledby="games-title">
+      <h2 id="games-title" class="heading">游戏库</h2>
+      <div class="row"></div>
+      <template id="game-card">
+        <a class="card" target="_blank" rel="noopener">
+          <div class="shot">
+            <img alt="">
+            <div class="target" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="clue" aria-hidden="true"></span>
+          </div>
+          <div class="caption">
+            <div class="info"><h3></h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20L20 4M6 4h14v14"/></svg></div>
+            <div class="state"></div>
+          </div>
+        </a>
+      </template>
+    </section>
+    <section id="theater" aria-label="小剧场"></section>
+  </main>
+  <footer id="about" aria-label="关于我"></footer>
+</body>
+</html>

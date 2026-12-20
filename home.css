@@ -1,0 +1,96 @@
+/* 首屏按原来的 16:9 书房坐标布置。容器单位和旧书房内的视口尺寸一致。 */
+.home {font:16px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei UI','Microsoft YaHei',sans-serif;color:#142135;background:#eff3fa}
+#intro {position:relative;container-type:size;height:clamp(53vw,100svh,66vw);background:#16110e}
+@media(max-aspect-ratio:4/3) and (min-width:761px){#intro{height:72vw}}
+@media(max-width:760px),(max-aspect-ratio:4/5){#intro{height:clamp(745px,100svh,1200px)}}
+.home .site-header,.hero {font-family:var(--ui);line-height:1.8}
+.home .site-header {position:absolute;inset:0 0 auto;background:linear-gradient(#0b0c0b82,transparent);border:0;color:#f2e5cc;text-shadow:0 1px 4px #14110c;height:clamp(70px,6.6cqw,126px);padding:0 4cqw}
+.home .site-header nav {gap:2.5cqw;font-size:clamp(15px,1.05cqw,21px)}
+.home .site-header a:hover,.hero a:hover {color:#fff2da;text-shadow:0 0 12px #ffcb72}
+.home .brand {font-size:0}
+.home .brand img {width:clamp(35px,2.8cqw,65px);filter:invert(1) sepia(.35);margin-right:.9cqw}
+.home .brand:after {content:'网页解谜游戏';font:500 clamp(15px,1.33cqw,26px) var(--ui)}
+.hero {--unit:clamp(1cqw,1.77778cqh,1.1733cqw);position:relative;overflow:hidden;height:100%;isolation:isolate;background:#16110e;color:#ffe8be}
+.hero:before {content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:calc(100 * var(--unit));height:calc(56.25 * var(--unit));background:url(room-art/case-room.webp) center top/100% 100% no-repeat;z-index:-2}
+.hero:after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 68%,#1a120b24 76%,#120f0bc9 94%,#120f0b);z-index:-1}
+.hero h1 {position:absolute;left:50%;top:calc(2.74 * var(--unit));transform:translateX(-50%);width:calc(32.8125 * var(--unit));margin:0;pointer-events:none}
+.hero img {display:block;width:100%}
+.hero .table {display:none}
+.detective {position:absolute;left:50%;width:calc(30 * var(--unit));height:calc(25 * var(--unit));top:calc(14.8 * var(--unit));transform:translateX(-50%);z-index:2}
+.detective button {display:block;position:absolute;cursor:pointer}
+.ask {inset:0;width:100%;height:100%;border-radius:43%}
+.ask svg {position:absolute;left:33.3%;top:48.6%;width:11%;stroke:#ae3821;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:320;stroke-dashoffset:320;opacity:0;transition:opacity .2s,stroke-dashoffset .5s}
+.detective[data-line="1"] svg {stroke-dashoffset:0;opacity:1}
+.speech {width:67%;height:30%;left:83%;top:-10.4%;background:url(room-art/speech.svg) center/100% 100% no-repeat;color:#422d24;filter:drop-shadow(1px 4px 5px #130d085e);transform:rotate(-4deg);font:500 calc(1.94 * var(--unit))/1.1 var(--ui);white-space:nowrap;transition:transform .25s;-webkit-text-stroke:.012em}
+.speech span {position:absolute;top:42%;left:49%;transform:translate(-50%,-50%);font-weight:600;font-size:.76em}
+.speech i {position:absolute;right:6%;top:40%;width:0;height:0;border-left:.21em solid #974f29;border-top:.15em solid transparent;border-bottom:.15em solid transparent}
+.detective[data-line="2"] .speech {font-size:calc(1.55 * var(--unit))}
+.detective[data-line="2"] .speech span {font-size:.74em}
+.detective[data-line="2"] .speech i {display:none}
+.speech:hover,.ask:hover+.speech {transform:rotate(-2deg) translateY(-4%);color:#69351b}
+.speech:focus-visible {outline-color:white}
+.desk-book {position:absolute;top:calc(22.46 * var(--unit));width:calc(14.02 * var(--unit));transform:translateX(-50%);color:#fff1d5}
+.desk-book.left {left:calc(50% - 25.25 * var(--unit))}.desk-book.right {left:calc(50% + 25.76 * var(--unit))}
+.desk-book span {display:block;position:relative;isolation:isolate;transform-origin:50% 100%;box-shadow:0 3px 6px #0d0a0766,0 10px 17px #09080447;transition:transform .42s cubic-bezier(.24,.8,.24,1)}
+.desk-book span img {aspect-ratio:8/11;object-fit:cover;filter:brightness(.96) saturate(.91)}
+.desk-book span::before,.desk-book span::after {position:absolute;content:'';inset:0;pointer-events:none}
+.desk-book span::after {background:linear-gradient(90deg,#fffff019,transparent 14%);box-shadow:inset 1px 0 #fff3}
+.desk-book span::before {inset:0 100% 0 auto;width:3.6%;transform:skewY(-7deg);background:linear-gradient(90deg,#513821,#27130b 50%,#a07b4c);border-radius:3px 0 0 3px}
+.desk-book.left span::before {inset:0 auto 0 100%;transform:skewY(7deg);background:linear-gradient(90deg,#836849,#cda47a 22%,#997653 35%,#c3a480 70%,#36200d);border-radius:0 2px 2px 0}
+.desk-book:is(:hover,:focus-visible) span {transform:translateY(-3%) rotate(-1deg);box-shadow:0 12px 22px #11090179}
+.desk-book.right:is(:hover,:focus-visible) span {transform:translateY(-3%) rotate(1deg)}
+.desk-book b {position:absolute;top:calc(100% + 1.75 * var(--unit));width:100%;display:flex;justify-content:center;align-items:center;gap:.6em;white-space:nowrap;color:#ffebc5;font:500 clamp(15px,1.05cqw,21px) var(--ui);letter-spacing:.04em;text-shadow:0 2px 6px #120904,0 0 5px #0a0403}
+.browse {position:absolute;left:50%;bottom:4.1%;transform:translateX(-50%);white-space:nowrap;font:500 clamp(15px,1.05cqw,21px) var(--ui);color:#fff1d5}
+.browse a {display:block;letter-spacing:.07em;padding:.4em 0}
+.browse a:hover,.desk-book:hover b {color:#f4c789}
+@container (max-width:1100px){.speech{font-size:calc(2.01 * var(--unit))}.detective[data-line="2"] .speech{font-size:calc(1.5 * var(--unit))}}
+@container (max-width:760px) or (max-aspect-ratio:4/5){
+  .home .site-header{height:60px;padding-inline:5cqw}
+  .home .site-header nav{font-size:14px;gap:4cqw}
+  .home .brand{color:#fff4e6}.home .brand:after{font-size:13px}.home .brand img{width:28px;margin-right:6px}
+  .hero{--unit:clamp(8.2px,1.12cqh,13.4px);background:#191411}
+  .hero h1{width:min(63cqw,33cqh);top:57px}
+  .hero .table{display:block;position:absolute;inset:calc(47 * var(--unit)) 0 0;z-index:-1;background:linear-gradient(#1a0c0529,#24170e7d 43%,#120f0b),url(room-art/desktop.webp) center/cover;mask-image:linear-gradient(transparent,#000 18%)}
+  .hero:after{background:linear-gradient(#0e100eb5,transparent 26%,transparent 75%,#120f0b)}
+  .detective{top:calc(14.6 * var(--unit))}
+  .speech,.speech:hover,.ask:hover+.speech{top:110%;left:50%;translate:-50% 0;width:74%;height:30%;max-width:78cqw;transform:rotate(-2deg);font-size:calc(2.19 * var(--unit));background:none;isolation:isolate}
+  .speech:before{content:'';position:absolute;inset:0;z-index:-1;background:url(room-art/speech.svg) center/100% 100% no-repeat;transform:scale(-1,-1)}
+  .speech span{top:58%;left:48%;font-size:.78em}.speech i{top:56%}.detective[data-line="2"] .speech{font-size:calc(1.69 * var(--unit))}
+  .desk-book{top:57.6%;width:min(33cqw,18.6cqh)}.desk-book.left{left:27%}.desk-book.right{left:73%}
+  .desk-book b{top:calc(100% + 13px);font-size:15px}.desk-book span{box-shadow:0 2cqw 2.6cqw #140b06ba}
+  .browse{bottom:3.6%;font-size:15px}
+}
+@container (max-width:370px){.home .site-header nav{gap:3cqw;font-size:13px}.home .brand:after{font-size:0}}
+
+/* 游戏库是首页的短模块，标题和题材常驻，无独立游戏库或更多入口。 */
+#games {width:min(88%,1160px);container-type:inline-size;margin:clamp(32px,4vw,68px) auto clamp(26px,3.5vw,54px);scroll-margin-top:32px}
+#games .heading {margin:0 0 2.6cqw;font-size:clamp(25px,3.55cqw,43px);letter-spacing:-.045em}
+.row,.info,.state {display:flex;align-items:center;justify-content:space-between}
+.row{gap:2.45cqw;align-items:stretch}
+.card{position:relative;flex:1;min-width:0;display:block;background:#fff;box-shadow:0 1px 2px #1629480d,0 9px 25px -12px #23355442;overflow:hidden;border-radius:1.8cqw;container-type:inline-size;transition:box-shadow .32s,transform .32s;touch-action:manipulation}
+.card:focus-visible{outline:3px solid #4162ae;outline-offset:5px}
+.shot{position:relative;overflow:hidden;aspect-ratio:9/7;background:#cad3dd}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:var(--x) var(--y);transition:transform .68s cubic-bezier(.2,.7,.25,1)}
+.shot:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--x) var(--y),transparent 17%,#050c1f70 90%);opacity:0;transition:opacity .4s}
+.target{position:absolute;inset:9%;z-index:2;transition:inset .44s cubic-bezier(.22,.74,.2,1),color .25s;color:#ffffffce;filter:drop-shadow(0 1px 1px #17233d44)}
+.target i{width:5cqw;height:5cqw;position:absolute;border:solid currentColor;border-width:1.6px 0 0 1.6px;border-radius:3px 0 0 0}
+.target i:nth-child(2){right:0;transform:rotate(90deg)}.target i:nth-child(3){bottom:0;transform:rotate(-90deg)}.target i:last-child{right:0;bottom:0;transform:rotate(180deg)}
+.clue{position:absolute;bottom:8%;left:7%;font-size:5.3cqw;color:#fff;letter-spacing:.04em;z-index:3;opacity:0;transform:translateY(5px);transition:.26s;text-shadow:0 1px 4px #030812}
+.clue:before{content:'';display:inline-block;height:1.1px;width:4.5cqw;vertical-align:middle;margin-right:2cqw;background:currentColor}
+.caption{padding:7cqw 7.2cqw 7.8cqw}.info{gap:1cqw}
+.info h3{letter-spacing:-.04em;font-size:7.5cqw;line-height:1.4;white-space:nowrap}
+.info svg{width:8cqw;flex:none;transition:transform .28s,color .28s;color:#3a475b}
+.state{margin-top:3.45cqw;justify-content:start;gap:2.3cqw;color:#576479;font-size:5.25cqw}
+.card:is(.on,:focus-visible){transform:translateY(-4px);box-shadow:0 15px 28px -12px #1428464a}
+.card:is(.on,:focus-visible) img{transform:scale(1.095)}
+.card:is(.on,:focus-visible) .target{inset:calc(var(--y) - 19%) calc(100% - var(--x) - 16%) calc(100% - var(--y) - 19%) calc(var(--x) - 16%);color:#fff}
+.card:is(.on,:focus-visible) .shot:after,.card:is(.on,:focus-visible) .clue{opacity:1;transform:none}
+.card:is(.on,:focus-visible) .info svg{color:var(--accent);transform:rotate(45deg)}.card:active{scale:.982}
+@media(max-width:640px){
+  #games{width:94%}#games .heading{padding:0 1%}.row{gap:1.9cqw}.card{border-radius:3cqw}.shot{aspect-ratio:1.02}.shot img{object-position:var(--x) center}
+  .target i{width:8cqw;height:8cqw;border-width:1px 0 0 1px}.caption{padding:9cqw 6cqw}.info svg{display:none}
+  .info{min-height:2.85em;align-items:start;font-size:clamp(12px,11.8cqw,18px)}.info h3{font-size:inherit;white-space:normal}.info h3 span{display:block}
+  .state{font-size:clamp(11px,10cqw,15px);margin-top:5cqw;gap:4cqw}.clue{display:none}
+}
+@media(max-width:620px){#games{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.card:is(.on,:focus-visible),.card:is(.on,:focus-visible) img{transform:none}.card:is(.on,:focus-visible) .target{inset:9%}.clue{display:none}}
