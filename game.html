@@ -16,6 +16,6 @@
   <header class="site-header"></header>
   <main></main>
   <footer id="about" aria-label="关于我"></footer>
-<script>try{const k='bear.portfolio.testUntil',v=new URLSearchParams(location.search).get('stats_test');if(v==='1')sessionStorage.setItem(k,String(Date.now()+3600000));if(v==='0')sessionStorage.removeItem(k);if(Number(sessionStorage.getItem(k))>Date.now()){const s=document.createElement('script');s.src='site-test-v1.js';s.async=true;document.head.appendChild(s)}}catch{}</script>
+<script>try{const k='bear.portfolio.testUntil',v=new URLSearchParams(location.search).get('stats_test');if(v==='1')sessionStorage.setItem(k,String(Date.now()+3600000));if(v==='0')sessionStorage.removeItem(k);if(Number(sessionStorage.getItem(k))>Date.now()){const carry=e=>{const a=e.target.closest('a[href]');if(!a||!(a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.button===1))return;const u=new URL(a.href);if(u.origin!==location.origin||!['/portfolio/full.html','/portfolio/game.html','/portfolio/read.html'].includes(u.pathname))return;u.searchParams.set('stats_test','1');a.href=u.href};for(const t of ['click','auxclick'])document.addEventListener(t,carry,true);const s=document.createElement('script');s.src='site-test-v1.js';s.async=true;document.head.appendChild(s)}}catch{}</script>
 </body>
 </html>
