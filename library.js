@@ -3,15 +3,16 @@
 // play 与 links 合成详情页「游戏入口」（谜页集在前）；playinfo 可选，替换主图按钮旁默认的「价格 · 设备」小字。未公开资料不要放进网站目录。
 const games = [
   {
-    // 上线日期未定（2026-12-19 用户要求先去掉），正式发布后再填 date / release。
-    id:'liuxing', status:'upcoming', title:'冬夜流星', genre:'悬疑解谜',
+    // 2026-12-21 谜页集上线（页面发布时间 2026-12-21）。千岛地址有了再加 links。
+    id:'liuxing', status:'live', title:'冬夜流星', date:'2026.12.21', genre:'悬疑解谜',
     card:{image:'art/liuxing-card.webp', x:28.2, y:24.6, hint:'冬夜流星', accent:'#475eae'},
     cover:'art/liuxing.webp?v=1217', scene:'art/liuxing-wide.webp?v=1217',
     framing:'right', sceneAlt:'流星划过水库，夏语冰化作光点，陶雨隔着光望向他。',
     hook:'有些话，他一直没说出口。',
     story:['澜城入冬后的一个凌晨，研究生学长阿冰在水库坠水身亡。新闻说，他是夜钓时意外落水。','第二天下午，陶雨去阿冰的出租屋收拾遗物。她在群里说，阿冰的死也许不是意外，之后再没回过消息。','你是许禾，陶雨的室友。你告诉了辅导员，也报了警，得到的答复都是回去等消息。七个小时过去了，陶雨还是没有音讯，你等不下去了。'],
     device:'电脑浏览器、手机', endings:'三个', price:'免费',
-    playinfo:'建议使用电脑浏览器体验'
+    playinfo:'建议使用电脑浏览器体验',
+    play:'https://miyeji.cn/games/dong-ye-liu-xing'
   },
   {
     id:'liulin', status:'live', title:'重勘：柳林雨夜旧案', date:'2026.11.15', genre:'卷宗调查',
