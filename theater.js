@@ -30,7 +30,7 @@
     if (!order.includes(current)) order[2]=current;
     $('.episodes').innerHTML = order.map(i=>{
       const c=series[i];
-      return `<button type="button" class="episode" data-num="${i}" aria-pressed="${current===i}"><span class="num">第 ${esc(c.issue)} 集</span><strong>${esc(c.title)}</strong>${c.warning?'<span class="spoiler">含剧透</span>':''}<span class="chev">${arrow}</span></button>`;
+      return `<button type="button" class="episode" data-num="${i}" data-id="${esc(c.id)}" aria-pressed="${current===i}"><span class="num">第 ${esc(c.issue)} 集</span><strong>${esc(c.title)}</strong>${c.warning?'<span class="spoiler">含剧透</span>':''}<span class="chev">${arrow}</span></button>`;
     }).join('');
   }
   function draw() {

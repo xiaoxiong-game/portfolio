@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><script>(function(w,d){var q=[],ne=0,B=w.bearStats={g:"portfolio",b:"gh-20261223",q:q};B.idq=true;B.sec=["games","theater","about"];B.img="#theater .book img,#theater .panels img,#content img";B.imgRoot=["#theater","#content"];function f(k){return function(){if(!B.live&&q.length<300)q.push([Date.now(),k].concat([].slice.call(arguments)))}}function er(k,a,m){if(!B.live&&ne<20&&q.length<300){ne++;q.push([Date.now(),'e',k,a,m])}}function fn(u){return String(u||'').split(/[?#]/)[0].split('/').pop()}B.p=f('p');B.screen=f('screen');B.init=f('init');B.off=f('off');q.push([Date.now(),'h',location.hash]);w.addEventListener('hashchange',function(){if(!B.live&&q.length<300)q.push([Date.now(),'h',location.hash])});d.addEventListener('click',function(e){if(!B.live&&q.length<300)q.push([Date.now(),'c',e.target])},true);d.addEventListener('submit',function(e){if(!B.live&&q.length<300)q.push([Date.now(),'s',e.target])},true);d.addEventListener('keydown',function(e){var t=e.target;if(!B.live&&e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&t&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&q.length<300)q.push([Date.now(),'k',t])},true);w.addEventListener('error',function(e){try{var t=e.target;if(t&&t!==w&&t.tagName&&(t.src||t.href))er('load',t.tagName.toLowerCase(),fn(t.src||t.href));else er('js',fn(e.filename)+':'+(e.lineno||0),e.message)}catch(x){}},true);w.addEventListener('unhandledrejection',function(e){try{var r=e.reason;er('promise','',r&&r.message?r.message:String(r))}catch(x){}});w.addEventListener('load',function(){setTimeout(function(){var s=d.createElement('script');s.src=/\.github\.io$/.test(location.hostname)?"/stats/bear-stats.js":"bear-stats.js";s.async=true;d.head.appendChild(s)},50)})})(window,document)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>小熊饼干 · 侦探书房</title>
   <link rel="icon" href="room-art/mark.svg">
@@ -49,6 +49,5 @@
     <section id="theater" aria-label="小剧场"></section>
   </main>
   <footer id="about" aria-label="关于我"></footer>
-<script>try{const k='bear.portfolio.testUntil',v=new URLSearchParams(location.search).get('stats_test');if(v==='1')sessionStorage.setItem(k,String(Date.now()+3600000));if(v==='0')sessionStorage.removeItem(k);if(Number(sessionStorage.getItem(k))>Date.now()){const carry=e=>{const a=e.target.closest('a[href]');if(!a||!(a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.button===1))return;const u=new URL(a.href);if(u.origin!==location.origin||!['/portfolio/full.html','/portfolio/game.html','/portfolio/read.html'].includes(u.pathname))return;u.searchParams.set('stats_test','1');a.href=u.href};for(const t of ['click','auxclick'])document.addEventListener(t,carry,true);const s=document.createElement('script');s.src='site-test-v1.js';s.async=true;document.head.appendChild(s)}}catch{}</script>
 </body>
 </html>
